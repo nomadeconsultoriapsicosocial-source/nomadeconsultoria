@@ -12,15 +12,40 @@
 <link rel="alternate" hreflang="es" href="https://nomadeconsultoria.com/">
 <link rel="alternate" hreflang="en" href="https://nomadeconsultoria.com/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FFFFFF}
+h1,h2,h1 em,h2 em{font-weight:200!important}
+p,li{font-weight:300}
 a{color:#8A6A4F}a:hover{color:#6B4F3A}
 </style>
 <style>html{scroll-behavior:smooth}</style>
+<style>
+/* Movimiento: lento y sereno */
+@keyframes nm-orbit{to{transform:rotate(360deg)}}
+@keyframes nm-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@keyframes nm-dot{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
+@keyframes nm-marquee{to{transform:translateX(-50%)}}
+.nm-orbit{position:absolute;inset:-22px;animation:nm-orbit 60s linear infinite;pointer-events:none}
+.nm-orbit i{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#927A5E;opacity:0;animation:nm-dot .9s ease-out forwards}
+.nm-breathe{animation:nm-breathe 9s ease-in-out infinite}
+.nm-js .nm-reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.nm-js .nm-reveal.nm-in{opacity:1;transform:none}
+main a[href^="#"][style*="border-radius: 18px"],main article{transition:transform .35s ease,box-shadow .35s ease}
+main a[href^="#"][style*="border-radius: 18px"]:hover,main article:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(107,79,58,.08)}
+.nm-band{overflow:hidden;border-top:1px solid #EDE3D6;border-bottom:1px solid #EDE3D6;background:#FAF6F0}
+.nm-track{display:flex;width:max-content;animation:nm-marquee 40s linear infinite}
+.nm-track span{font-family:'Jost',sans-serif;font-weight:200;font-size:clamp(28px,4vw,44px);color:#6B4F3A;padding:22px 48px;white-space:nowrap}
+.nm-track em{color:#A07E5E;font-weight:200}
+.nm-top{min-height:620px}
+.nm-par{position:relative;overflow:hidden;min-height:520px;display:flex;align-items:center;justify-content:center;padding:96px 24px;box-sizing:border-box}
+.nm-par-img{position:absolute;left:0;right:0;top:-25%;height:150%;background-position:center;background-size:cover;background-repeat:no-repeat;will-change:transform}
+.nm-par-card{position:relative;background:rgba(255,255,255,.92);border-radius:22px;padding:44px 48px;max-width:560px;text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.nm-orbit i{opacity:1}.nm-js .nm-reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-<div style="font-family: 'Montserrat', system-ui, sans-serif; color: #6B4F3A; background: #FFFFFF; min-height: 100vh">
+<div style="font-family: 'Jost', system-ui, sans-serif; color: #6B4F3A; background: #FFFFFF; min-height: 100vh">
 
 <div style="background: #FAF6F0; color: #6B4F3A; text-align: center; font-size: 14px; padding: 11px 16px">Nuevo · ViMi, la app para el duelo migratorio · <a href="#vimi" style="color: #6B4F3A; font-weight: 700">Conócela →</a></div>
 
@@ -30,6 +55,7 @@ a{color:#8A6A4F}a:hover{color:#6B4F3A}
 <nav style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center; font-size: 15px">
 <a href="#acompanamos" style="text-decoration: none; color: #6B4F3A">Qué acompañamos</a>
 <a href="#nosotros" style="text-decoration: none; color: #6B4F3A">Sobre Nómade</a>
+<a href="#referencias" style="text-decoration: none; color: #6B4F3A">Referencias</a>
 <a href="#como" style="text-decoration: none; color: #6B4F3A">Cómo trabajamos</a>
 <a href="#servicios" style="text-decoration: none; color: #6B4F3A">Servicios</a>
 <a href="https://observatorio.nomadeconsultoria.com" style="text-decoration: none; color: #6B4F3A">Observatorio</a>
@@ -41,18 +67,29 @@ a{color:#8A6A4F}a:hover{color:#6B4F3A}
 </header>
 
 <main>
-
-<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 22px; align-items: flex-start">
+<section class="nm-par nm-top" aria-label="Nómade">
+<div class="nm-par-img" id="nm-top-img" aria-hidden="true" style="background-image:url(familia.jpg);background-position:center 40%"></div>
+<div class="nm-par-card" style="max-width: 720px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #8A6A4F">Sector público · Sector privado · ONG y fundaciones</span>
-<h1 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: clamp(44px, 5.6vw, 72px); line-height: 1.04; color: #6B4F3A">Consultoría psicosocial para procesos <em style="font-style: italic; font-weight: 300; color: #A07E5E">migratorios</em></h1>
-<p style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-style: italic; font-weight: 300; font-size: 24px; color: #8A6A4F">Diagnosticar, formar, intervenir y evaluar. De principio a fin.</p>
-<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #7A6655; max-width: 560px">Para instituciones que trabajan con migración. Un solo equipo para todo el ciclo: desde los datos que justifican un programa o un fondo público, hasta la intervención con la población y la evaluación de sus resultados.</p>
+<h1 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 200; font-size: clamp(38px, 5vw, 64px); line-height: 1.04; color: #6B4F3A">Consultoría psicosocial para procesos <em style="font-style: italic; font-weight: 300; color: #A07E5E">migratorios</em></h1>
+<p style="margin: 0; font-family: 'Jost', sans-serif; font-style: italic; font-weight: 300; font-size: 24px; color: #8A6A4F">Diagnosticar, formar, intervenir y evaluar. De principio a fin.</p>
 <a href="#contacto" style="text-decoration: none; background: #F3ECE2; color: #6B4F3A; padding: 16px 30px; border-radius: 999px; font-weight: 600; font-size: 16px">Solicitar propuesta técnica</a>
 </div>
+</section>
+
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 22px; align-items: flex-start">
+
+
+
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #7A6655; max-width: 560px">Para instituciones que trabajan con migración. Un solo equipo para todo el ciclo: desde los datos que justifican un programa o un fondo público, hasta la intervención con la población y la evaluación de sus resultados.</p>
+
+</div>
 <div style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
-<div style="width: 100%; max-width: 460px; aspect-ratio: 1 / 1; border-radius: 50%; padding: 14px; background: #EDE3D6; box-sizing: border-box">
+<div style="position: relative; width: 100%; max-width: 460px; aspect-ratio: 1 / 1"><div class="nm-orbit" aria-hidden="true"><i style="left:50%;top:0%;animation-delay:0.30s"></i><i style="left:97.6%;top:34.5%;animation-delay:0.65s"></i><i style="left:79.4%;top:90.5%;animation-delay:1.00s"></i><i style="left:20.6%;top:90.5%;animation-delay:1.35s"></i><i style="left:2.4%;top:34.5%;animation-delay:1.70s"></i></div><div class="nm-breathe" style="width: 100%; height: 100%; border-radius: 50%; padding: 14px; background: #EDE3D6; box-sizing: border-box">
 <img src="mural.jpg" alt="Mural con rostros y escenas de migración" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block">
+</div>
 </div>
 </div>
 <div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 18px">
@@ -60,48 +97,50 @@ a{color:#8A6A4F}a:hover{color:#6B4F3A}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
 <a href="#diagnosticos" style="text-decoration: none; background: #FAF6F0; border: 1px solid #EDE3D6; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; color: #6B4F3A">
 <span style="font-size: 16px; font-weight: 600; line-height: 1.45; color: #6B4F3A">«Necesitamos entender qué está pasando para decidir.»</span>
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 21px; font-weight: 300; color: #A07E5E; flex-grow: 1">Diagnósticos y evaluación</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 21px; font-weight: 300; color: #A07E5E; flex-grow: 1">Diagnósticos y evaluación</span>
 <span style="font-size: 14px; font-weight: 600; color: #8A6A4F">Ver servicio →</span>
 </a>
 <a href="#proyectos" style="text-decoration: none; background: #FAF6F0; border: 1px solid #EDE3D6; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; color: #6B4F3A">
 <span style="font-size: 16px; font-weight: 600; line-height: 1.45; color: #6B4F3A">«Queremos postular a un fondo y no tenemos el proyecto.»</span>
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 21px; font-weight: 300; color: #A07E5E; flex-grow: 1">Formulación de proyectos</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 21px; font-weight: 300; color: #A07E5E; flex-grow: 1">Formulación de proyectos</span>
 <span style="font-size: 14px; font-weight: 600; color: #8A6A4F">Ver servicio →</span>
 </a>
 <a href="#formacion" style="text-decoration: none; background: #FAF6F0; border: 1px solid #EDE3D6; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; color: #6B4F3A">
 <span style="font-size: 16px; font-weight: 600; line-height: 1.45; color: #6B4F3A">«Nuestro equipo no sabe cómo abordar la migración.»</span>
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 21px; font-weight: 300; color: #A07E5E; flex-grow: 1">Formación de equipos</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 21px; font-weight: 300; color: #A07E5E; flex-grow: 1">Formación de equipos</span>
 <span style="font-size: 14px; font-weight: 600; color: #8A6A4F">Ver servicio →</span>
 </a>
 <a href="#intervencion" style="text-decoration: none; background: #FAF6F0; border: 1px solid #EDE3D6; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; color: #6B4F3A">
 <span style="font-size: 16px; font-weight: 600; line-height: 1.45; color: #6B4F3A">«Tenemos que intervenir con población migrante.»</span>
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 21px; font-weight: 300; color: #A07E5E; flex-grow: 1">Intervención psicosocial</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 21px; font-weight: 300; color: #A07E5E; flex-grow: 1">Intervención psicosocial</span>
 <span style="font-size: 14px; font-weight: 600; color: #8A6A4F">Ver servicio →</span>
 </a>
 <a href="#convivencia" style="text-decoration: none; background: #FAF6F0; border: 1px solid #EDE3D6; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; color: #6B4F3A">
 <span style="font-size: 16px; font-weight: 600; line-height: 1.45; color: #6B4F3A">«Hay conflictos de convivencia entre población local y migrante.»</span>
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 21px; font-weight: 300; color: #A07E5E; flex-grow: 1">Convivencia intercultural y prevención de la discriminación</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 21px; font-weight: 300; color: #A07E5E; flex-grow: 1">Convivencia intercultural y prevención de la discriminación</span>
 <span style="font-size: 14px; font-weight: 600; color: #8A6A4F">Ver servicio →</span>
 </a>
 <a href="#contacto" style="text-decoration: none; background: #FAF6F0; border: 1px solid #EDE3D6; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; color: #6B4F3A">
 <span style="font-size: 16px; font-weight: 600; line-height: 1.45; color: #6B4F3A">«Nuestro equipo está desgastado.»</span>
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 21px; font-weight: 300; color: #A07E5E; flex-grow: 1">Cuidado de equipos y bienestar profesional</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 21px; font-weight: 300; color: #A07E5E; flex-grow: 1">Cuidado de equipos y bienestar profesional</span>
 <span style="font-size: 14px; font-weight: 600; color: #8A6A4F">Contactar ahora →</span>
 </a>
 <a href="https://observatorio.nomadeconsultoria.com" style="text-decoration: none; background: #FAF6F0; border: 1px solid #EDE3D6; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; color: #6B4F3A">
 <span style="font-size: 16px; font-weight: 600; line-height: 1.45; color: #6B4F3A">«Necesitamos saber qué está pasando, hoy.»</span>
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 21px; font-weight: 300; color: #A07E5E; flex-grow: 1">Observatorio de movilidad humana</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 21px; font-weight: 300; color: #A07E5E; flex-grow: 1">Observatorio de movilidad humana</span>
 <span style="font-size: 14px; font-weight: 600; color: #8A6A4F">Ver observatorio →</span>
 </a>
 </div>
 </div>
 </section>
 
+<div class="nm-band" aria-hidden="true"><div class="nm-track"><span>Diagnosticar</span><span><em>Formar</em></span><span>Intervenir</span><span><em>Evaluar</em></span><span>Procesos <em>migratorios</em></span><span>Diagnosticar</span><span><em>Formar</em></span><span>Intervenir</span><span><em>Evaluar</em></span><span>Procesos <em>migratorios</em></span></div></div>
+
 <section id="acompanamos" style="border-top: 1px solid #EDE3D6">
 <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #8A6A4F">Qué acompañamos</span>
-<h2 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 46px; line-height: 1.12; color: #6B4F3A; max-width: 820px">Migrar transforma personas, familias y <em style="font-style: italic; font-weight: 300; color: #A07E5E">comunidades</em></h2>
+<h2 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 46px; line-height: 1.12; color: #6B4F3A; max-width: 820px">Migrar transforma personas, familias y <em style="font-style: italic; font-weight: 300; color: #A07E5E">comunidades</em></h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #7A6655; max-width: 720px">Combinamos diagnóstico riguroso, <strong style="font-weight: 600; color: #6B4F3A">metodologías participativas</strong> y <strong style="font-weight: 600; color: #6B4F3A">evaluación de resultados</strong>, desde la Psicología Social y Comunitaria. Con enfoque de derechos humanos, intercultural y de género.</p>
 <div style="display: flex; flex-direction: column; gap: 26px; max-width: 1000px; margin-top: 10px">
 <div style="display: flex; flex-direction: column; gap: 12px">
@@ -149,15 +188,15 @@ a{color:#8A6A4F}a:hover{color:#6B4F3A}
 <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #8A6A4F">Administraciones públicas</span>
-<h2 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 46px; line-height: 1.12; color: #6B4F3A">Soluciones técnicas para <em style="font-style: italic; font-weight: 300; color: #A07E5E">administraciones públicas</em></h2>
+<h2 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 46px; line-height: 1.12; color: #6B4F3A">Soluciones técnicas para <em style="font-style: italic; font-weight: 300; color: #A07E5E">administraciones públicas</em></h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #7A6655">Acompañamos a ayuntamientos y entidades públicas en el diseño, desarrollo y evaluación de respuestas institucionales ante los desafíos de la movilidad humana.</p>
-<p style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-size: 22px; line-height: 1.4; color: #6B4F3A">Una propuesta técnica adaptada a la realidad de cada territorio.</p>
+<p style="margin: 0; font-family: 'Jost', sans-serif; font-size: 22px; line-height: 1.4; color: #6B4F3A">Una propuesta técnica adaptada a la realidad de cada territorio.</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #7A6655">Solicita una reunión para identificar las necesidades de tu municipio y explorar posibles líneas de colaboración.</p>
-<div><a href="#contacto" style="display: inline-block; text-decoration: none; background: #6B4F3A; color: #FFFFFF; padding: 16px 30px; border-radius: 999px; font-weight: 600; font-size: 16px">Solicitar una reunión</a></div>
+<div><a href="#contacto" style="display: inline-block; text-decoration: none; background: #F3ECE2; color: #6B4F3A; padding: 16px 30px; border-radius: 999px; font-weight: 600; font-size: 16px">Solicitar una reunión</a></div>
 </div>
 <div style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #EDE3D6; border-radius: 22px; padding: 28px 30px 16px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #8A6A4F">Trabajamos junto a equipos técnicos y servicios sociales para</span>
-<ul style="list-style: none; margin: 14px 0 0; padding: 0"><li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #EDE3D6"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 20px; color: #C9B49C; line-height: 1.3; min-width: 28px">01</span><span style="font-size: 16px; line-height: 1.6; color: #5C4535">Elaborar diagnósticos territoriales sobre población migrante.</span></li><li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #EDE3D6"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 20px; color: #C9B49C; line-height: 1.3; min-width: 28px">02</span><span style="font-size: 16px; line-height: 1.6; color: #5C4535">Identificar necesidades y barreras de acceso a recursos y servicios.</span></li><li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #EDE3D6"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 20px; color: #C9B49C; line-height: 1.3; min-width: 28px">03</span><span style="font-size: 16px; line-height: 1.6; color: #5C4535">Diseñar programas municipales de inclusión e interculturalidad.</span></li><li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #EDE3D6"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 20px; color: #C9B49C; line-height: 1.3; min-width: 28px">04</span><span style="font-size: 16px; line-height: 1.6; color: #5C4535">Fortalecer las competencias de los equipos profesionales.</span></li><li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #EDE3D6"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 20px; color: #C9B49C; line-height: 1.3; min-width: 28px">05</span><span style="font-size: 16px; line-height: 1.6; color: #5C4535">Prevenir conflictos y mejorar la convivencia comunitaria.</span></li><li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #EDE3D6"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 20px; color: #C9B49C; line-height: 1.3; min-width: 28px">06</span><span style="font-size: 16px; line-height: 1.6; color: #5C4535">Evaluar intervenciones y formular recomendaciones de mejora.</span></li></ul>
+<ul style="list-style: none; margin: 14px 0 0; padding: 0"><li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #EDE3D6"><span style="font-family: 'Jost', sans-serif; font-size: 20px; color: #C9B49C; line-height: 1.3; min-width: 28px">01</span><span style="font-size: 16px; line-height: 1.6; color: #5C4535">Elaborar diagnósticos territoriales sobre población migrante.</span></li><li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #EDE3D6"><span style="font-family: 'Jost', sans-serif; font-size: 20px; color: #C9B49C; line-height: 1.3; min-width: 28px">02</span><span style="font-size: 16px; line-height: 1.6; color: #5C4535">Identificar necesidades y barreras de acceso a recursos y servicios.</span></li><li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #EDE3D6"><span style="font-family: 'Jost', sans-serif; font-size: 20px; color: #C9B49C; line-height: 1.3; min-width: 28px">03</span><span style="font-size: 16px; line-height: 1.6; color: #5C4535">Diseñar programas municipales de inclusión e interculturalidad.</span></li><li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #EDE3D6"><span style="font-family: 'Jost', sans-serif; font-size: 20px; color: #C9B49C; line-height: 1.3; min-width: 28px">04</span><span style="font-size: 16px; line-height: 1.6; color: #5C4535">Fortalecer las competencias de los equipos profesionales.</span></li><li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #EDE3D6"><span style="font-family: 'Jost', sans-serif; font-size: 20px; color: #C9B49C; line-height: 1.3; min-width: 28px">05</span><span style="font-size: 16px; line-height: 1.6; color: #5C4535">Prevenir conflictos y mejorar la convivencia comunitaria.</span></li><li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #EDE3D6"><span style="font-family: 'Jost', sans-serif; font-size: 20px; color: #C9B49C; line-height: 1.3; min-width: 28px">06</span><span style="font-size: 16px; line-height: 1.6; color: #5C4535">Evaluar intervenciones y formular recomendaciones de mejora.</span></li></ul>
 </div>
 </div>
 </section>
@@ -168,7 +207,7 @@ a{color:#8A6A4F}a:hover{color:#6B4F3A}
 <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
 <div style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 16px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #FAF6F0">Observatorio de Nómade</span>
-<h2 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 50px; line-height: 1.1">La movilidad humana, <em style="font-style: italic; font-weight: 300; color: #FAF6F0">en tiempo real</em></h2>
+<h2 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 50px; line-height: 1.1">La movilidad humana, <em style="font-style: italic; font-weight: 300; color: #FAF6F0">en tiempo real</em></h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #FFFFFF; max-width: 600px">Noticias de todo el mundo clasificadas por país y en 11 categorías, actualizadas cada 15 minutos.</p>
 </div>
 <a href="https://observatorio.nomadeconsultoria.com" style="text-decoration: none; background: #FFFFFF; color: #6B4F3A; padding: 16px 30px; border-radius: 999px; font-weight: 600; font-size: 16px">Entrar al observatorio</a>
@@ -182,7 +221,7 @@ a{color:#8A6A4F}a:hover{color:#6B4F3A}
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
 <img src="daniela.jpg" alt="Daniela C. Segovia" style="width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 4px solid #FAF6F0; box-shadow: 0 0 0 1px #EDE3D6; display: block; flex-shrink: 0">
 <div style="display: flex; flex-direction: column; gap: 4px">
-<h2 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 38px; line-height: 1.1; color: #6B4F3A">Daniela C. Segovia</h2>
+<h2 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 38px; line-height: 1.1; color: #6B4F3A">Daniela C. Segovia</h2>
 <span style="font-size: 15px; font-weight: 600; color: #A07E5E">Directora Ejecutiva · Consultora psicosocial</span>
 </div>
 </div>
@@ -202,11 +241,26 @@ a{color:#8A6A4F}a:hover{color:#6B4F3A}
 <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #6B4F3A; font-weight: 500; border-top: 1px solid #EDE3D6; padding-top: 18px">Formamos equipos interdisciplinarios según cada proyecto, con una red de profesionales asociados en España y Latinoamérica.</p>
 </div>
 <div style="flex: 1 1 440px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
-<div style="background: #FAF6F0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 44px; color: #6B4F3A; line-height: 1">253</span><span style="font-size: 15px; line-height: 1.5; color: #7A6655">hogares, cerca de 1.000 personas, en intervención comunitaria con Servicio País</span></div>
-<div style="background: #FAF6F0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 34px; color: #6B4F3A; line-height: 1">2025–2026</span><span style="font-size: 15px; line-height: 1.5; color: #7A6655">Rehabilitación psicosocial en CRISOL, Cruz Roja Castellón</span></div>
-<div style="background: #FAF6F0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 34px; color: #6B4F3A; line-height: 1">2010–2012</span><span style="font-size: 15px; line-height: 1.5; color: #7A6655">Directora de Mundo Acceso Chile, proyecto internacional (Chile · Irlanda · EE. UU.)</span></div>
-<div style="background: #FAF6F0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 34px; color: #6B4F3A; line-height: 1">2012–2019</span><span style="font-size: 15px; line-height: 1.5; color: #7A6655">Cofundadora de Ayawasi, en alianza con Slow Food, con intercambio en Uruguay</span></div>
-<div style="grid-column: 1 / -1; background: #FFFFFF; border: 1px solid #EDE3D6; border-radius: 18px; padding: 24px 26px; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #8A6A4F">Trayectoria en</span><span style="font-family: 'Josefin Sans', sans-serif; font-size: 21px; line-height: 1.55; color: #6B4F3A">Cruz Roja · SENADIS · Fundación Superación de la Pobreza · UMCE · World Access for the Blind · Slow Food · Universitat Jaume I</span></div>
+<div style="background: #FAF6F0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Jost', sans-serif; font-size: 44px; color: #6B4F3A; line-height: 1">253</span><span style="font-size: 15px; line-height: 1.5; color: #7A6655">hogares, cerca de 1.000 personas, en intervención comunitaria con Servicio País</span></div>
+<div style="background: #FAF6F0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Jost', sans-serif; font-size: 34px; color: #6B4F3A; line-height: 1">2026</span><span style="font-size: 15px; line-height: 1.5; color: #7A6655">Rehabilitación psicosocial en CRISOL, Cruz Roja Castellón</span></div>
+<div style="background: #FAF6F0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Jost', sans-serif; font-size: 34px; color: #6B4F3A; line-height: 1">2010–2012</span><span style="font-size: 15px; line-height: 1.5; color: #7A6655">Directora de Mundo Acceso Chile, proyecto internacional (Chile · Irlanda · EE. UU.)</span></div>
+<div style="background: #FAF6F0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Jost', sans-serif; font-size: 34px; color: #6B4F3A; line-height: 1">2012–2019</span><span style="font-size: 15px; line-height: 1.5; color: #7A6655">Cofundadora de Ayawasi, en alianza con Slow Food, con intercambio en Uruguay</span></div>
+<div style="grid-column: 1 / -1; background: #FFFFFF; border: 1px solid #EDE3D6; border-radius: 18px; padding: 24px 26px; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #8A6A4F">Trayectoria en</span><span style="font-family: 'Jost', sans-serif; font-size: 21px; line-height: 1.55; color: #6B4F3A">Cruz Roja · SENADIS · Fundación Superación de la Pobreza · UMCE · World Access for the Blind · Slow Food · Universitat Jaume I</span></div>
+</div>
+</div>
+</section>
+
+<section id="referencias" style="background: #FAF6F0; border-top: 1px solid #EDE3D6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 46px; line-height: 1.12; color: #6B4F3A">Referencias</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+<figure style="margin: 0; background: #FFFFFF; border: 1px solid #EDE3D6; border-radius: 22px; padding: 36px; display: flex; flex-direction: column; gap: 22px">
+<span style="font-family: 'Jost', sans-serif; font-size: 64px; line-height: 0.6; color: #C9B49C">“</span>
+<blockquote style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 21px; line-height: 1.55; color: #6B4F3A">Como inmigrante que trabaja en entornos multiculturales, sé lo importante que es el bienestar psicológico. Nómade está bien posicionada para ayudar a organizaciones como la nuestra.</blockquote>
+<figcaption style="border-top: 1px solid #EDE3D6; padding-top: 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 16px; color: #6B4F3A">Lars Christensen</span><span style="font-size: 14px; color: #A07E5E">Head of Strategic Communications, Education &amp; Public Outreach · AURA, Asociación de Universidades para la Investigación en Astronomía (EE. UU.) · traducido del inglés</span></figcaption>
+</figure>
 </div>
 </div>
 </section>
@@ -215,12 +269,12 @@ a{color:#8A6A4F}a:hover{color:#6B4F3A}
 <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #8A6A4F">Cómo trabajamos</span>
-<h2 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 46px; line-height: 1.12; color: #6B4F3A">Tres pasos, <em style="font-style: italic; font-weight: 300; color: #A07E5E">a la medida de tu equipo</em></h2>
+<h2 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 46px; line-height: 1.12; color: #6B4F3A">Tres pasos, <em style="font-style: italic; font-weight: 300; color: #A07E5E">a la medida de tu equipo</em></h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px">
-<div style="border-top: 1px solid #6B4F3A; padding-top: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 38px; color: #C9B49C; line-height: 1">01</span><h3 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 22px; color: #6B4F3A">Escuchamos</h3><p style="margin: 0; font-size: 16px; line-height: 1.65; color: #7A6655">Una reunión de 20 minutos para conocer a tu equipo y a las personas que acompañan.</p></div>
-<div style="border-top: 1px solid #6B4F3A; padding-top: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 38px; color: #C9B49C; line-height: 1">02</span><h3 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 22px; color: #6B4F3A">Diseñamos</h3><p style="margin: 0; font-size: 16px; line-height: 1.65; color: #7A6655">Una propuesta a medida: talleres, formación, ViMi o un proyecto completo.</p></div>
-<div style="border-top: 1px solid #6B4F3A; padding-top: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 38px; color: #C9B49C; line-height: 1">03</span><h3 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 22px; color: #6B4F3A">Ejecutamos y evaluamos</h3><p style="margin: 0; font-size: 16px; line-height: 1.65; color: #7A6655">Presencial u online, con un informe final de resultados.</p></div>
+<div style="border-top: 1px solid #E8DCCB; padding-top: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Jost', sans-serif; font-size: 38px; color: #C9B49C; line-height: 1">01</span><h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 22px; color: #6B4F3A">Escuchamos</h3><p style="margin: 0; font-size: 16px; line-height: 1.65; color: #7A6655">Una reunión de 20 minutos para conocer a tu equipo y a las personas que acompañan.</p></div>
+<div style="border-top: 1px solid #E8DCCB; padding-top: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Jost', sans-serif; font-size: 38px; color: #C9B49C; line-height: 1">02</span><h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 22px; color: #6B4F3A">Diseñamos</h3><p style="margin: 0; font-size: 16px; line-height: 1.65; color: #7A6655">Una propuesta a medida: talleres, formación, ViMi o un proyecto completo.</p></div>
+<div style="border-top: 1px solid #E8DCCB; padding-top: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Jost', sans-serif; font-size: 38px; color: #C9B49C; line-height: 1">03</span><h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 22px; color: #6B4F3A">Ejecutamos y evaluamos</h3><p style="margin: 0; font-size: 16px; line-height: 1.65; color: #7A6655">Presencial u online, con un informe final de resultados.</p></div>
 </div>
 </div>
 </section>
@@ -229,66 +283,66 @@ a{color:#8A6A4F}a:hover{color:#6B4F3A}
 <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #8A6A4F">Servicios</span>
-<h2 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 46px; line-height: 1.12; color: #6B4F3A">Lo que <em style="font-style: italic; font-weight: 300; color: #A07E5E">hacemos</em></h2>
+<h2 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 46px; line-height: 1.12; color: #6B4F3A">Lo que <em style="font-style: italic; font-weight: 300; color: #A07E5E">hacemos</em></h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; align-items: stretch">
 <article id="intervencion" style="background: #FFFFFF; border: 1px solid #EDE3D6; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 40px; font-weight: 300; color: #A07E5E; line-height: 1">01</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 40px; font-weight: 300; color: #A07E5E; line-height: 1">01</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: #FAF6F0; color: #6B4F3A; padding: 6px 12px; border-radius: 999px">Personas y comunidades</span></div>
-<h3 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 26px; color: #6B4F3A">Intervención psicosocial</h3>
+<h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 26px; color: #6B4F3A">Intervención psicosocial</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #7A6655">Programas grupales para personas migrantes, presenciales u online, en áreas como:</p>
 <ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.7; color: #7A6655">
 <li>Salud mental y bienestar</li>
 <li>Marca personal, empleo y emprendimiento</li>
 <li>Inclusión digital</li>
 </ul>
-<div style="flex-grow: 1"><a href="#vimi" style="text-decoration: none; background: #FAF6F0; border: 1px solid #EDE3D6; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; color: #6B4F3A"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 19px; color: #6B4F3A">Conoce ViMi, <em style="font-style: italic; color: #A07E5E">una de nuestras propuestas de intervención</em></span><span style="font-size: 14px; font-weight: 600; color: #8A6A4F">Ver ViMi →</span></a></div>
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 20px; color: #8A6A4F">Propuesta a medida</span>
+<div style="flex-grow: 1"><a href="#vimi" style="text-decoration: none; background: #FAF6F0; border: 1px solid #EDE3D6; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; color: #6B4F3A"><span style="font-family: 'Jost', sans-serif; font-size: 19px; color: #6B4F3A">Conoce ViMi, <em style="font-style: italic; color: #A07E5E">una de nuestras propuestas de intervención</em></span><span style="font-size: 14px; font-weight: 600; color: #8A6A4F">Ver ViMi →</span></a></div>
+<span style="font-family: 'Jost', sans-serif; font-size: 20px; color: #8A6A4F">Propuesta a medida</span>
 <a href="#contacto" style="font-weight: 600; font-size: 15px">Pedir propuesta →</a>
 </article>
 <article id="diagnosticos" style="background: #FFFFFF; border: 1px solid #EDE3D6; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 40px; font-weight: 300; color: #A07E5E; line-height: 1">02</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 40px; font-weight: 300; color: #A07E5E; line-height: 1">02</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: #FAF6F0; color: #6B4F3A; padding: 6px 12px; border-radius: 999px">Instituciones</span></div>
-<h3 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 26px; color: #6B4F3A">Diagnósticos y evaluación</h3>
+<h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 26px; color: #6B4F3A">Diagnósticos y evaluación</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #7A6655">Diagnósticos participativos de la población migrante en un territorio o institución, y evaluación de programas en marcha. Revisión de datos, entrevistas y grupos focales, con un informe de resultados y recomendaciones.</p>
 <div style="flex-grow: 1"></div>
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 20px; color: #8A6A4F">Propuesta a medida</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 20px; color: #8A6A4F">Propuesta a medida</span>
 <a href="#contacto" style="font-weight: 600; font-size: 15px">Pedir propuesta →</a>
 </article>
 <article id="proyectos" style="background: #FFFFFF; border: 1px solid #EDE3D6; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 40px; font-weight: 300; color: #A07E5E; line-height: 1">03</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 40px; font-weight: 300; color: #A07E5E; line-height: 1">03</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: #FAF6F0; color: #6B4F3A; padding: 6px 12px; border-radius: 999px">Instituciones</span></div>
-<h3 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 26px; color: #6B4F3A">Formulación de proyectos</h3>
+<h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 26px; color: #6B4F3A">Formulación de proyectos</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #7A6655">Diseño técnico del proyecto (objetivos, metodología, indicadores y presupuesto) listo para presentar a convocatorias públicas o privadas.</p>
 <div style="flex-grow: 1"></div>
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 20px; color: #8A6A4F">Propuesta a medida</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 20px; color: #8A6A4F">Propuesta a medida</span>
 <a href="#contacto" style="font-weight: 600; font-size: 15px">Pedir propuesta →</a>
 </article>
 <article id="formacion" style="background: #FFFFFF; border: 1px solid #EDE3D6; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 40px; font-weight: 300; color: #A07E5E; line-height: 1">04</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 40px; font-weight: 300; color: #A07E5E; line-height: 1">04</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: #FAF6F0; color: #6B4F3A; padding: 6px 12px; border-radius: 999px">Instituciones</span></div>
-<h3 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 26px; color: #6B4F3A">Formación de equipos</h3>
+<h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 26px; color: #6B4F3A">Formación de equipos</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #7A6655">Formación en interculturalidad y comunicación efectiva con población migrante, para profesionales del sector público, ONG, educación y empresas.</p>
 <div style="flex-grow: 1"></div>
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 20px; color: #8A6A4F">Propuesta a medida</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 20px; color: #8A6A4F">Propuesta a medida</span>
 <a href="#contacto" style="font-weight: 600; font-size: 15px">Pedir propuesta →</a>
 </article>
 <article id="convivencia" style="background: #FFFFFF; border: 1px solid #EDE3D6; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 40px; font-weight: 300; color: #A07E5E; line-height: 1">05</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 40px; font-weight: 300; color: #A07E5E; line-height: 1">05</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: #FAF6F0; color: #6B4F3A; padding: 6px 12px; border-radius: 999px">Comunidades</span></div>
-<h3 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 26px; color: #6B4F3A">Convivencia intercultural</h3>
+<h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 26px; color: #6B4F3A">Convivencia intercultural</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #7A6655">Talleres de convivencia, prevención de la discriminación y la xenofobia, y procesos participativos entre población local y migrante.</p>
 <div style="flex-grow: 1"></div>
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 20px; color: #8A6A4F">Propuesta a medida</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 20px; color: #8A6A4F">Propuesta a medida</span>
 <a href="#contacto" style="font-weight: 600; font-size: 15px">Pedir propuesta →</a>
 </article>
 <article id="emergencias" style="background: #FFFFFF; border: 1px solid #EDE3D6; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 40px; font-weight: 300; color: #A07E5E; line-height: 1">06</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 40px; font-weight: 300; color: #A07E5E; line-height: 1">06</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: #FAF6F0; color: #6B4F3A; padding: 6px 12px; border-radius: 999px">Instituciones y equipos</span></div>
-<h3 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 26px; color: #6B4F3A">Cuidado de equipos y bienestar profesional</h3>
+<h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 26px; color: #6B4F3A">Cuidado de equipos y bienestar profesional</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #7A6655">Espacios de autocuidado y acompañamiento a profesionales de primera línea para prevenir el desgaste y el trauma vicario, también en contextos de crisis.</p>
 <div style="flex-grow: 1"></div>
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 20px; color: #8A6A4F">Para equipos</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 20px; color: #8A6A4F">Para equipos</span>
 <a href="#contacto" style="font-weight: 600; font-size: 15px">Contactar ahora →</a>
 </article>
 </div>
@@ -299,7 +353,7 @@ a{color:#8A6A4F}a:hover{color:#6B4F3A}
 <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #8A6A4F">Una de nuestras propuestas de intervención</span>
-<h2 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 46px; line-height: 1.12; color: #6B4F3A">ViMi · <em style="font-style: italic; font-weight: 300; color: #A07E5E">Viaje Migrante</em></h2>
+<h2 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 46px; line-height: 1.12; color: #6B4F3A">ViMi · <em style="font-style: italic; font-weight: 300; color: #A07E5E">Viaje Migrante</em></h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #7A6655; max-width: 640px">Un programa para acompañar el duelo migratorio que combina sesiones grupales con una app propia. Entre una sesión y otra, las personas participantes siguen acompañadas.</p>
 <ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.8; color: #7A6655; max-width: 640px">
 <li><strong style="font-weight: 600; color: #6B4F3A">Sesiones grupales</strong>, presenciales u online, guiadas por profesionales de Nómade.</li>
@@ -314,7 +368,7 @@ a{color:#8A6A4F}a:hover{color:#6B4F3A}
 <div style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #EDE3D6; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
 <img src="vimi.jpg" alt="Ilustración de familias con maletas en un aeropuerto" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; display: block; margin-bottom: 8px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #8A6A4F">Formato para instituciones</span>
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 28px; font-weight: 300; line-height: 1.25; color: #6B4F3A">App ViMi + 3 intervenciones grupales</span>
+<span style="font-family: 'Jost', sans-serif; font-size: 28px; font-weight: 300; line-height: 1.25; color: #6B4F3A">App ViMi + 3 intervenciones grupales</span>
 <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #7A6655">Para fundaciones, ONG, administraciones públicas y centros educativos que acompañan a personas migrantes.</p>
 </div>
 </div>
@@ -324,7 +378,7 @@ a{color:#8A6A4F}a:hover{color:#6B4F3A}
 <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #8A6A4F">Preguntas</span>
-<h2 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 46px; line-height: 1.12; color: #6B4F3A">Lo que suelen <em style="font-style: italic; font-weight: 300; color: #A07E5E">preguntarnos</em></h2>
+<h2 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 46px; line-height: 1.12; color: #6B4F3A">Lo que suelen <em style="font-style: italic; font-weight: 300; color: #A07E5E">preguntarnos</em></h2>
 </div>
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
 <div style="border-top: 1px solid #EDE3D6; padding: 20px 0; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 17px; color: #6B4F3A">¿Dónde trabajan?</span><span style="font-size: 16px; line-height: 1.65; color: #7A6655">En España, Chile y cualquier país de habla hispana: presencial u online, en español o inglés.</span></div>
@@ -335,9 +389,19 @@ a{color:#8A6A4F}a:hover{color:#6B4F3A}
 </div>
 </section>
 
+<section class="nm-par" aria-label="Agenda una conversación">
+<video class="nm-par-img" id="nm-par-img" src="avion.mp4" autoplay muted loop playsinline aria-hidden="true" style="background:none;width:100%;object-fit:cover"></video>
+<div class="nm-par-card">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #8A6A4F">Agenda una conversación</span>
+<h2 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 200; font-size: clamp(34px, 4.4vw, 50px); line-height: 1.1; color: #6B4F3A">Reserva <em style="font-style: italic; font-weight: 200; color: #A07E5E">20 minutos</em> con Nómade</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; font-weight: 300; color: #7A6655">Cuéntanos qué necesita tu equipo y te enviamos una propuesta a medida.</p>
+<a href="#contacto" style="text-decoration: none; background: #F3ECE2; color: #6B4F3A; padding: 15px 30px; border-radius: 999px; font-weight: 500; font-size: 16px">Reservar mi espacio</a>
+</div>
+</section>
+
 <section id="contacto" style="background: #FFFFFF; border-top: 1px solid #EDE3D6">
 <div style="max-width: 820px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
-<h2 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 54px; color: #6B4F3A"><em style="font-style: italic; font-weight: 300; color: #A07E5E">¿Hablamos?</em></h2>
+<h2 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 54px; color: #6B4F3A"><em style="font-style: italic; font-weight: 300; color: #A07E5E">¿Hablamos?</em></h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #7A6655">Cuéntanos qué necesita tu equipo o tu comunidad y preparamos una propuesta.</p>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px">
 <a href="https://wa.me/34644536455" target="_blank" rel="noopener" style="text-decoration: none; background: #F3ECE2; color: #6B4F3A; padding: 16px 30px; border-radius: 999px; font-weight: 600">Escribir por WhatsApp</a>
@@ -357,5 +421,23 @@ a{color:#8A6A4F}a:hover{color:#6B4F3A}
 </div>
 </footer>
 </div>
+<script>
+(function(){try{document.documentElement.classList.add('nm-js');
+var els=document.querySelectorAll('main section > div, main article');
+for(var i=0;i<els.length;i++)els[i].classList.add('nm-reveal');
+if(!('IntersectionObserver' in window)){for(var j=0;j<els.length;j++)els[j].classList.add('nm-in');return}
+var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('nm-in');io.unobserve(e.target)}})},{threshold:0.12});
+for(var k=0;k<els.length;k++)io.observe(els[k]);}catch(e){}})();
+</script>
+<script>
+(function(){try{var imgs=[document.getElementById('nm-par-img'),document.getElementById('nm-top-img')].filter(Boolean);if(!imgs.length)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var tick=false;
+function upd(){tick=false;var vh=window.innerHeight;imgs.forEach(function(img){var r=img.parentNode.getBoundingClientRect();
+if(r.bottom<0||r.top>vh)return;var p=(r.top+r.height/2-vh/2)/(vh+r.height);
+img.style.transform='translate3d(0,'+(p*-220).toFixed(1)+'px,0) scale('+(1.08-Math.abs(p)*0.08).toFixed(3)+')';});}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+window.addEventListener('resize',upd);upd();}catch(e){}})();
+</script>
 </body>
 </html>
